@@ -64,6 +64,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
           synchronize: configService.get('NODE_ENV') === NodeEnv.DEVELOPMENT,
           autoLoadEntities: true,
           allowPublicKeyRetrieval: true,
+          extra: {
+            allowPublicKeyRetrieval: true,
+          },
         }
       }
     }),
