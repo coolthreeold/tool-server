@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UseFilters } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
 import { Public } from './public.decorator.js';
 import { AuthService } from './auth.service.js';
 import { HttpExceptionFilter } from '../../exception/http-exception.filter.js';

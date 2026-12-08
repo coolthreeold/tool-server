@@ -7,16 +7,14 @@ import { Injectable, Res, UnauthorizedException } from '@nestjs/common';
 import { UserService } from '../user/user.service.js';
 import { JwtService } from '@nestjs/jwt';
 import { ResultCode } from '../../common/constants/result-code.js';
-import md5 from "md5";
 import { User } from '../user/user.entity.js';
-
-type UserInfo = Omit<User, 'password'>;
+import md5 from "md5";
 
 @Injectable()
 export class AuthService {
   constructor(private userService: UserService, private readonly jwtService: JwtService) {}
 
-  async login(username: string, password: string): Promise<ResultCode | { token: string; userinfo: UserInfo }> {
+  async login(username: string, password: string): Promise<ResultCode | { token: string; userinfo: Omit<User, "password" | "active"> }> {
     const user = await this.userService.findByUsername(username);;
     const md5Password = md5(password).toUpperCase();
 
