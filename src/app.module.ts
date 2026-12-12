@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module } from "@nestjs/common";
 // 环境校验
 import { validateSync } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
@@ -7,9 +7,12 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 // 数据库连接
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { createObserveModule } from '@nestjs/observe';
+// 全局守卫
+import guards from './modules/guards.js';
 // 模块集合
 import modules from './modules/index.js';
-
+// import { CacheModule } from "@nestjs/cache-manager";
+// import { createKeyv } from "@keyv/redis";
 
 const env = process.env.NODE_ENV ?? NodeEnv.DEVELOPMENT;
 // 环境校验
@@ -61,7 +64,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
           username: configService.get('DB_USER'),
           password: configService.get('DB_PASS'),
           database: configService.get('DB_NAME'),
-          synchronize: configService.get('NODE_ENV') === NodeEnv.DEVELOPMENT,
+          // synchronize: configService.get('NODE_ENV') === NodeEnv.DEVELOPMENT,
+          synchronize: true,
           autoLoadEntities: true,
           allowPublicKeyRetrieval: true,
           extra: {
@@ -78,7 +82,19 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'tool-server',
     }),
+    // CacheModule.registerAsync({
+    //   isGlobal: true,
+    //   useFactory: () => {
+    //     return {
+    //       stores: [createKeyv("redis://127.0.0.1:6379")],
+    //       ttl: 300_000,
+    //     }
+    //   }
+    // }),
     ...modules,
+  ],
+  providers: [
+    ...guards,
   ],
 })
 

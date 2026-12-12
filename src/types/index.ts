@@ -3,4 +3,6 @@ export type UserPayload =  {
   username: string;
   iat: number;
   exp: number;
+  isSuperAdmin: boolean;
+  permission: string[];
 };

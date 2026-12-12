@@ -1,35 +1,43 @@
-// Copyright (c) 2026 cdt0628@gmail.com
-//
-// This software is released under the MIT License.
-// https://opensource.org/licenses/MIT
-
-import { Injectable, Res, UnauthorizedException } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { UserService } from '../user/user.service.js';
 import { JwtService } from '@nestjs/jwt';
-import { ResultCode } from '../../common/constants/result-code.js';
-import { User } from '../user/user.entity.js';
 import md5 from "md5";
+import { UserResponseDto } from "../user/user-response.dto.ts";
 
 @Injectable()
 export class AuthService {
-  constructor(private userService: UserService, private readonly jwtService: JwtService) {}
+  constructor(
+    private userService: UserService,
+    private readonly jwtService: JwtService
+  ) {}
 
-  async login(username: string, password: string): Promise<ResultCode | { token: string; userinfo: Omit<User, "password" | "active"> }> {
-    const user = await this.userService.findByUsername(username);;
+  async login(username: string, password: string) {
+    const user = await this.userService.findByUsername(username);
     const md5Password = md5(password).toUpperCase();
+    console.log("======login============1");
 
     if (!user) {
-      return ResultCode.USER_NOT_EXIST;
-    } else if (user?.password !== md5Password) {
-      return ResultCode.PASSWORD_ERROR;
+      throw new UnauthorizedException("用户不存在");
     }
 
-    const payload = { username: user.username, userId: user.id};
-    const { password: _password, ...res } = user;
+    console.log("======login============2");
+    if (user.password !== md5Password) {
+      throw new UnauthorizedException("密码错误");
+    }
+
+    console.log("======login============3");
+    if (!user.active) {
+      throw new UnauthorizedException("账号已禁用");
+    }
+
+    console.log("======login============4");
+    const permInfo = await this.userService.getUserPermission(user.id);
+    const payload = { username: user.username, userId: user.id, isSuperAdmin: permInfo.isSuperAdmin };
 
     return {
-      token: await this.jwtService.signAsync(payload),
-      userinfo: res,
+      accessToken: await this.jwtService.signAsync(payload),
+      user: UserResponseDto.from(user),
+      ...permInfo,
     };
   }
 }

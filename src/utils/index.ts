@@ -41,7 +41,7 @@ export function getMysqlConfig(env: string) {
 export function commonResult<T>(code: ResultCode = ResultCode.SUCCESS, msg: string, data?: T) {
   return {
     code,
-    msg: ResultMsg[code] ?? msg,
+    msg: msg ?? ResultMsg[code],
     data: data ?? null,
   };
 }

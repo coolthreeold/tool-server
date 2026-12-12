@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuthController } from './auth.controller.js';
+import { describe, beforeEach, it, expect } from "vitest";
 
 describe('AuthController', () => {
   let controller: AuthController;

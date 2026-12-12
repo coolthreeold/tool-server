@@ -1,16 +1,19 @@
 import { Controller, Get, Param, ParseIntPipe, Body, Post, Delete, Req, UnauthorizedException } from '@nestjs/common';
 import { UserService } from "./user.service.js";
-import { CreateUserDto } from "./create-user.dto.js";
 import { commonResult } from '../../utils/index.js';
 import type { Request } from "express";
 import { ResultCode } from '../../common/constants/result-code.js';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiTags("用户管理")
 @Controller('user')
 export class UserController {
 
   constructor(private readonly userService: UserService) {}
 
   @Get("/getUserByToken")
+  @ApiOperation({ summary: "根据 token 获取用户信息" })
+  @ApiResponse({ status: 200, description: "成功获取用户信息" })
   async getUserByToken(@Req() request: Request) {
     if (!request["user"]) {
       throw new UnauthorizedException();
@@ -24,16 +27,6 @@ export class UserController {
   @Get(":id")
   getUser(@Param("id", ParseIntPipe) id: number) {
     return this.userService.findOne(id);
-  }
-
-  @Get()
-  findAll() {
-    return this.userService.findAll();
-  }
-
-  @Post("/create")
-  create(@Body() body: CreateUserDto) {
-    return this.userService.create(body);
   }
 
   @Delete("/delete/:id")

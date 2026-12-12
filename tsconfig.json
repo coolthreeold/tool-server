@@ -1,4 +1,6 @@
 {
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
   "compilerOptions": {
     "module": "nodenext",
     "moduleResolution": "nodenext",
@@ -19,7 +21,17 @@
     "strict": true,
     "strictPropertyInitialization": false,
     "types": ["node"],
-    "typeRoots": ["node_modules/@types", "src/types"]
+    "typeRoots": ["node_modules/@types", "src/types"],
+    "plugins": [
+      {
+        "name": "@nestjs/swagger",
+        "options": {
+          "classValidatorShim": true,
+          "introspectComments": true
+        }
+      }
+    ],
+    "rewriteRelativeImportExtensions": true
   },
   "include": ["src/**/*.ts"]
 }
