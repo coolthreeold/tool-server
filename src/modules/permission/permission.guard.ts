@@ -18,8 +18,6 @@ export class PermissionGuard implements CanActivate {
     const user = context.switchToHttp().getRequest().user;
     // 超级管理员直接放行
     if (user.isSuperAdmin) return true;
-    console.log("==========", user);
-
 
     const hasPermission = required.every((code) => user.permissions.includes(code));
     if (!hasPermission) {

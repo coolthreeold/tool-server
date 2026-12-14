@@ -1,7 +1,7 @@
 // import * as  fs from "fs";
 // import * as path from "path";
 import { NestFactory } from '@nestjs/core';
-import { AppModule, ObserveInstrument } from './app.module.js';
+import { AppModule, ObserveInstrument } from './config/app.module.js';
 import { HttpExceptionFilter } from './exception/http-exception.filter.js';
 import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger";
 

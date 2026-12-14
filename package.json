@@ -1,6 +1,6 @@
 {
   "name": "tool-server",
-  "version": "0.0.2",
+  "version": "0.1.2",
   "description": "",
   "author": "",
   "private": true,
@@ -38,6 +38,7 @@
     "class-validator": "^0.15.1",
     "keyv": "^6.2.0",
     "md5": "^2.3.0",
+    "openai": "^7.72.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"
   },

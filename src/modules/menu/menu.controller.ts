@@ -21,7 +21,6 @@ export class MenuController {
   @RequiredPermission(PERMISSION_CODE_CONST.MENU_CREATE)
   async create(@Body() dto: CreateMenuDto) {
     const result = await this.menuService.create(dto);
-    console.log("result", result);
 
     return commonResult(200, "创建成功", result);
   }

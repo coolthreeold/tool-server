@@ -19,8 +19,6 @@ export function getMysqlConfig(env: string) {
   const passwordPath = path.resolve(homedir, ".mysql", "password");
   const username = fs.readFileSync(usernamePath, "utf-8").toString().trim();
   const password = fs.readFileSync(passwordPath, "utf-8").toString().trim();
-  console.log(env);
-
 
   return {
     username,

@@ -8,6 +8,8 @@ import { MenuModule } from "./menu/menu.module.ts";
 import { RoleModule } from "./role/role.module.ts";
 // 权限管理
 import { PermissionModule } from './permission/permission.module.ts';
+// ai
+import { AiModule } from "./ai/ai.module.ts";
 
 export default [
   // 用户模块
@@ -20,4 +22,6 @@ export default [
   RoleModule,
   // 权限管理
   PermissionModule,
+  // ai
+  AiModule,
 ];

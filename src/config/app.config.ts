@@ -45,6 +45,28 @@ export class AppConfig {
   @IsNotEmpty()
   JWT_SECRET: string;
 
+    @IsString()
+  AI_API_KEY: string;
+
+  @IsString()
+  AI_BASE_URL: string;
+
+  @IsString()
+  @IsOptional()
+  AI_MODEL?: string;
+
+  @IsString()
+  @IsOptional()
+  EMBEDDING_API_KEY?: string;
+
+  @IsString()
+  @IsOptional()
+  EMBEDDING_BASE_URL?: string;
+
+  @IsString()
+  @IsOptional()
+  EMBEDDING_MODEL?: string;
+
   // 辅助判断方法，很方便在业务里调用
   get isDev(): boolean {
     return this.NODE_ENV === NodeEnv.DEVELOPMENT;

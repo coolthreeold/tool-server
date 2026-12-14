@@ -45,7 +45,6 @@ export class AuthGuard implements CanActivate {
 
     // 超管不查库，靠 isSuperAdmin 在各处短路
     const permissions = payload.isSuperAdmin ? [] : await this.permissionService.getPermissionsByUserId(payload.userId);
-    console.log("======canActivate============5", payload.isSuperAdmin);
 
     request.user = { ...payload, permissions };
 
