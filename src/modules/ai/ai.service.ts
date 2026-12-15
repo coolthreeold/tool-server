@@ -79,16 +79,6 @@ export class AiService {
     return ResponseConversationDto.from(savedConversation);
   }
 
-  async getMessageHistory(conversationId: number, limit = 20) {
-    const rows = await this.messageRepo.find({
-      where: { conversationId },
-      order: { id: "DESC" },
-      take: limit,
-    });
-
-    return rows.reverse();
-  }
-
   async createMessage(dto: CreateMessageDto) {
     const message = await this.messageRepo.create({
       conversationId: dto.conversationId,
@@ -107,21 +97,6 @@ export class AiService {
     }
 
     return ResponseMessageDto.from(savedMessage);
-  }
-
-  async getMessage(id: number) {
-    const message = await this.messageRepo.findOne({ where: { id }});
-    if (!message) {
-      throw new BadRequestException("消息不存在");
-    }
-
-    return ResponseMessageDto.from(message);
-  }
-
-  async getMessages(id: number, role: AiMessageParam["role"]) {
-    const messages = await this.messageRepo.find({ where: { id, role }});
-
-    return messages;
   }
 
   historyMessages(conversationId: number): Promise<Message[]> {

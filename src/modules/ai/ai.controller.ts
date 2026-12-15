@@ -162,13 +162,6 @@ export class AiController {
     return commonResult(200, "更新会话成功", conversation);
   }
 
-  @Get("getMessageHistory/:conversationId")
-  async getMessageHistory(@Param("conversationId", ParseIntPipe) conversationId: number) {
-    const messages = await this.aiService.getMessageHistory(conversationId);
-
-    return commonResult(200, "查询消息历史成功", messages);
-  }
-
   @Post("createMessage")
   async createMessage(@Body() body: CreateMessageDto) {
     const message = await this.aiService.createMessage(body);

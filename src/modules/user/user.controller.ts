@@ -4,25 +4,18 @@ import { commonResult } from '../../utils/index.js';
 import type { Request } from "express";
 import { ResultCode } from '../../common/constants/result-code.js';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { AuthService } from "../auth/auth.service.ts";
+import { Public } from "../auth/public.decorator.js";
 
 @ApiTags("用户管理")
 @Controller('user')
 export class UserController {
 
-  constructor(private readonly userService: UserService) {}
+  constructor(
+    private readonly userService: UserService,
+    private readonly anthService: AuthService,
+  ) {}
 
-  @Get("/getUserByToken")
-  @ApiOperation({ summary: "根据 token 获取用户信息" })
-  @ApiResponse({ status: 200, description: "成功获取用户信息" })
-  async getUserByToken(@Req() request: Request) {
-    if (!request["user"]) {
-      throw new UnauthorizedException();
-    }
-
-    const find = await this.userService.findOne(request["user"].userId);
-
-    return commonResult(ResultCode.SUCCESS, "用户获取成功", find);
-  }
 
   @Get(":id")
   getUser(@Param("id", ParseIntPipe) id: number) {
@@ -32,5 +25,15 @@ export class UserController {
   @Delete("/delete/:id")
   delete(@Param("id", ParseIntPipe) id: number) {
     return this.userService.delete(id);
+  }
+
+  @Public()
+  @Post("/register")
+  @ApiOperation({ summary: "用户注册" })
+  async register(@Body() body: { username: string, password: string }) {
+    await this.userService.register(body);
+    const data = await this.anthService.login(body.username, body.password);
+
+    return commonResult(ResultCode.SUCCESS, "用户注册成功", data);
   }
 }

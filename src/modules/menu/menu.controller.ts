@@ -34,18 +34,21 @@ export class MenuController {
   }
 
   @Post("update")
+  @RequiredPermission(PERMISSION_CODE_CONST.MENU_UPDATE)
   async update(@Body() dto: CreateMenuDto & { id: number }) {
     const updated = await this.menuService.update(dto);
     return commonResult(200, "更新成功", updated);
   }
 
   @Delete("/delete/:id")
+  @RequiredPermission(PERMISSION_CODE_CONST.MENU_DELETE)
   async delete(@Param("id", ParseIntPipe) id: number) {
     await this.menuService.delete(id);
     return commonResult(200, "删除成功", true);
   }
 
   @Post("dragbleMenu")
+  @RequiredPermission(PERMISSION_CODE_CONST.MENU_UPDATE)
   async dragbleMenu(@Body() dto: { menus: DragbleMenuDto[] }) {
     const updated = await this.menuService.dragble(dto.menus);
 

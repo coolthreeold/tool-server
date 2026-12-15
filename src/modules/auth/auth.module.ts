@@ -22,5 +22,6 @@ import { PermissionModule } from "../permission/permission.module.ts"
   })],
   controllers: [AuthController],
   providers: [AuthService],
+  exports: [AuthService],
 })
 export class AuthModule {}
