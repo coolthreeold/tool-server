@@ -10,6 +10,8 @@ import { RoleModule } from "./role/role.module.ts";
 import { PermissionModule } from './permission/permission.module.ts';
 // ai
 import { AiModule } from "./ai/ai.module.ts";
+// rag
+import { RagModule } from './rag/rag.module.ts';
 
 export default [
   // 用户模块
@@ -24,4 +26,6 @@ export default [
   PermissionModule,
   // ai
   AiModule,
+  // rag
+  RagModule,
 ];

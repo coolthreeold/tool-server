@@ -29,6 +29,7 @@ export const MENU_CODE_CONST = {
   // 公共菜单（普通用户也能看到）
   HOME: "SY",
   AI: "AI",
+  RAG: "RAG",
   // 系统管理子树
   SYSTEM: "SYSTEM",
   SYSTEM_USER: "SYSTEM:USER",
@@ -50,6 +51,16 @@ export const PERMISSION_CODE_CONST = {
   // 公共菜单（首页、AI）
   HOME_VIEW: buildPermissionCode(MENU_CODE_CONST.HOME, PERMISSION_ACTION.VIEW),
   AI_VIEW: buildPermissionCode(MENU_CODE_CONST.AI, PERMISSION_ACTION.VIEW),
+  /**
+   * 发起对话（含重新生成）。
+   * 和 AI_VIEW 分开的原因：AI 菜单同时有「看历史」和「提问」两种动作，
+   * 而提问是真花钱的（一次检索 + 一次推理，重排还会再加一跳）。
+   * 合成一个码，以后想做「只读角色」（能翻历史、不能发起提问）就得改代码而不是配权限。
+   */
+  AI_CHAT: buildPermissionCode(MENU_CODE_CONST.AI, PERMISSION_ACTION.CREATE),
+  // RAG 知识库
+  RAG_VIEW: buildPermissionCode(MENU_CODE_CONST.RAG, PERMISSION_ACTION.VIEW),
+  RAG_UPLOAD: buildPermissionCode(MENU_CODE_CONST.RAG, PERMISSION_ACTION.CREATE),
   // 用户管理
   USER_LIST: buildPermissionCode(MENU_CODE_CONST.SYSTEM_USER, PERMISSION_ACTION.LIST),
   USER_DETAIL: buildPermissionCode(MENU_CODE_CONST.SYSTEM_USER, PERMISSION_ACTION.DETAIL),
@@ -78,4 +89,6 @@ export const PERMISSION_CODE_CONST = {
 export const DEFAULT_USER_PERMISSIONS: string[] = [
   PERMISSION_CODE_CONST.HOME_VIEW,
   PERMISSION_CODE_CONST.AI_VIEW,
+  PERMISSION_CODE_CONST.AI_CHAT,
+  PERMISSION_CODE_CONST.RAG_VIEW,
 ];

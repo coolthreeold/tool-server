@@ -3,6 +3,8 @@ dist
 node_modules
 build
 https
+docs
+storage
 
 # TypeScript build cache
 *.tsbuildinfo

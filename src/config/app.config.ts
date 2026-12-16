@@ -52,20 +52,20 @@ export class AppConfig {
   AI_BASE_URL: string;
 
   @IsString()
-  @IsOptional()
   AI_MODEL?: string;
 
+  // RAG 强依赖这三项，配置缺失应该在启动时就失败，而不是第一次检索才报错
   @IsString()
-  @IsOptional()
-  EMBEDDING_API_KEY?: string;
+  @IsNotEmpty()
+  EMBEDDING_API_KEY: string;
 
   @IsString()
-  @IsOptional()
-  EMBEDDING_BASE_URL?: string;
+  @IsNotEmpty()
+  EMBEDDING_BASE_URL: string;
 
   @IsString()
-  @IsOptional()
-  EMBEDDING_MODEL?: string;
+  @IsNotEmpty()
+  EMBEDDING_MODEL: string;
 
   // 辅助判断方法，很方便在业务里调用
   get isDev(): boolean {

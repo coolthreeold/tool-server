@@ -28,6 +28,13 @@ export class HttpExceptionFilter implements ExceptionFilter {
       businessCode = ResultCode.SERVER_ERROR;
     }
 
-    response.status(status).json(commonResult(businessCode, exception.message));
+    // 413 默认文案是英文的「File too large」，前端直接弹给用户看不懂也没法处理，
+    // 这里换成能指导操作的中文：要么压缩，要么拆成多份导入。
+    const message =
+      status === 413
+        ? "文件太大：单个文件上限 20MB。请压缩，或拆成多份后分别导入。"
+        : exception.message;
+
+    response.status(status).json(commonResult(businessCode, message));
   }
 }

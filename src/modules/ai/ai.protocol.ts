@@ -1,5 +1,27 @@
 /** 一次流式问答用到的全部事件名 */
-export type SseEventName = "start" | "delta" | "done" | "error";
+export type SseEventName = "start" | "sources" | "delta" | "done" | "error";
+
+/** 检索命中的出处，前端用来渲染引用角标；index 与正文里的 [n] 一一对应 */
+export interface SseSourcesPayload {
+  /** 改写后的检索词；与用户原话一致时不下发 */
+  query?: string;
+  sources: Array<{
+    index: number;
+    documentId: number;
+    title: string;
+    /** 源文件名（不含目录）；正文导入的文档为 null，前端退回显示 title */
+    fileName?: string | null;
+    /** 章节路径，如「报销标准 / 住宿费」；给角标 tooltip 用 */
+    headingPath?: string;
+    chunkIndex: number;
+    /** 余弦相似度；纯 BM25 命中时为 0，看 matchType 区分 */
+    score: number;
+    matchType?: "vector" | "bm25" | "both";
+    /** 重排分 0~10；未开启重排或只有 1 条候选时为 null */
+    rerankScore?: number | null;
+  }>;
+}
+
 export interface TokenUsage {
   promptTokens: number;
   completionTokens: number;

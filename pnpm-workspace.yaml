@@ -1,2 +1,11 @@
+# pnpm 10+ 的配置项都搬到了这个文件，.npmrc 里的同名设置不再生效。
+#
+# nodeLinker: hoisted —— Windows 下 pnpm 默认用软链接组织 node_modules，
+# 非管理员账户会报 `Failed to create symlink ... 句柄无效 (os error 6)`，装包直接失败。
+# 扁平布局不用软链接，代价是 node_modules 不再是「严格依赖隔离」的结构，
+# 没在 package.json 里声明的包也可能被 import 到——所以别偷懒引用幽灵依赖。
+nodeLinker: hoisted
+
+# @scarf/scarf 只是匿名统计上报，不需要给它跑安装脚本的权限。
 allowBuilds:
-  '@scarf/scarf': set this to true or false
+  '@scarf/scarf': false
