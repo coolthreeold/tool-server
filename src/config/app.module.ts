@@ -71,8 +71,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
           username: configService.get("DB_USER"),
           password: configService.get("DB_PASS"),
           database: configService.get("DB_NAME"),
-          // synchronize: configService.get("NODE_ENV") === NodeEnv.DEVELOPMENT,
-          synchronize: true,
+          synchronize: configService.get("NODE_ENV") === NodeEnv.DEVELOPMENT,
+          // synchronize: true,
           autoLoadEntities: true,
           allowPublicKeyRetrieval: true,
           extra: {
